@@ -85,6 +85,10 @@ export type Deviation = {
  *  cache() fra React: Både layouten (navbaren) og siden trenger data i samme
  *  sidevisning. cache() sørger for at funksjonen bare kjøres ÉN gang per
  *  sidevisning, selv om flere komponenter kaller den.
+ *
+ *  VALGFRITT: cache() trengs ikke for at siden skal fungere. Uten den
+ *  virker alt likt, vi gjør bare noen flere kall mot DeviantArt.
+ *  (Samme gjelder cache() rundt getFolders og getImages lenger ned.)
  */
 const getToken = cache(async () => {
     const res = await fetch("https://www.deviantart.com/oauth2/token", {

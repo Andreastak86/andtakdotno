@@ -67,6 +67,8 @@ export default async function GalleryPage() {
              * Ett kort per galleri. Hele kortet er en lenke.
              * encodeURIComponent() gjør navnet trygt å ha i en adresse
              * (f.eks. hvis det inneholder mellomrom eller æøå).
+             * VALGFRITT: For våre gallerier ville `/gallery/showroom/${folder.name}`
+             * fungert like bra.
              */}
             <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
                 {galleries.map(({ folder, cover }) => (

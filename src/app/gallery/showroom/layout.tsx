@@ -42,6 +42,11 @@ export default async function ShowroomLayout({
                         Gallerier
                     </h2>
 
+                    {/*
+                     * VALGFRITT: encodeURIComponent() gjør navnet trygt i en
+                     * adresse (mellomrom, æøå). For våre gallerier ville
+                     * `/gallery/showroom/${folder.name}` fungert like bra.
+                     */}
                     <ul className='flex gap-2 overflow-x-auto md:flex-col md:gap-1'>
                         {folders.map((folder) => (
                             <li key={folder.folderid}>

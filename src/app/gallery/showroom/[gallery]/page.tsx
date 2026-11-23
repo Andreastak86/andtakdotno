@@ -20,12 +20,17 @@ import { notFound } from "next/navigation";
 import { descriptions, getFolderBySlug, getImages } from "../../deviantart";
 
 // Adressen er "URL-kodet" (mellomrom blir %20 osv.), så vi dekoder den først.
+// VALGFRITT: decodeURIComponent() trengs bare hvis et galleri har mellomrom
+// eller æøå i navnet. For våre gallerier ville `const { gallery } = await params`
+// vært nok.
 async function getSlug(params: Promise<{ gallery: string }>) {
     const { gallery } = await params;
     return decodeURIComponent(gallery);
 }
 
-// Setter fanetittelen i nettleseren til galleri-navnet
+// Setter fanetittelen i nettleseren til galleri-navnet.
+// VALGFRITT: Denne funksjonen kan slettes helt. Siden fungerer likt, fanen
+// viser bare en standardtittel i stedet for navnet på galleriet.
 export async function generateMetadata(
     props: PageProps<"/gallery/showroom/[gallery]">,
 ) {

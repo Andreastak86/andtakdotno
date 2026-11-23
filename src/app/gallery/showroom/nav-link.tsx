@@ -4,6 +4,10 @@
  *  "use client" betyr at denne komponenten kjører i nettleseren. Det må den,
  *  fordi usePathname() leser adressen brukeren står på akkurat nå.
  *  Resten av showroom er Server Components, bare denne lille biten er client.
+ *
+ *  VALGFRITT: Denne filen trengs ikke for at navbaren skal virke. Den gjør
+ *  bare at galleriet du står på blir markert. Du kan bruke en vanlig <Link>
+ *  i layout.tsx i stedet.
  */
 "use client";
 
