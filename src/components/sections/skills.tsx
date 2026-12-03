@@ -29,7 +29,7 @@ export function Skills() {
     return (
         <section className='bg-white'>
             <div className='mx-auto max-w-6xl px-6 py-16 sm:px-8 md:py-20 lg:px-10'>
-                <div className='grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16'>
+                <div className='grid gap-10'>
                     <motion.div
                         initial={{ opacity: 0, y: 24 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -53,7 +53,7 @@ export function Skills() {
                     </motion.div>
 
                     <motion.div
-                        className='grid gap-5 sm:grid-cols-2'
+                        className='grid gap-5 sm:grid-cols-2 lg:grid-cols-3'
                         variants={containerVariants}
                         initial='hidden'
                         whileInView='show'
@@ -65,7 +65,11 @@ export function Skills() {
                                 variants={itemVariants}
                                 whileHover={{ y: -4 }}
                                 transition={{ duration: 0.2, ease: "easeOut" }}
-                                className='rounded-3xl border border-stone-200 bg-stone-50 p-6 shadow-sm transition-shadow duration-200 hover:shadow-md'
+                                className={
+                                    group.highlight
+                                        ? "rounded-3xl border border-primary/20 bg-primary-soft p-6 shadow-sm transition-shadow duration-200 hover:shadow-md sm:col-span-2 lg:col-span-3"
+                                        : "rounded-3xl border border-stone-200 bg-stone-50 p-6 shadow-sm transition-shadow duration-200 hover:shadow-md"
+                                }
                             >
                                 <h3 className='text-lg font-semibold text-stone-900'>
                                     {group.title}

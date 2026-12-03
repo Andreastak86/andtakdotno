@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export function IdentitySection() {
     return (
-        <section className='bg-background'>
+        <section className='bg-accent-soft'>
             <div className='mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:px-8 md:py-24 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-16 lg:px-10'>
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}

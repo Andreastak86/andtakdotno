@@ -27,7 +27,7 @@ export function Footer() {
                     </a>
 
                     <a
-                        href='https://www.linkedin.com/in/andreas-takvam-623068a4'
+                        href='https://www.linkedin.com/in/andreas-takvam-623068a4/'
                         target='_blank'
                         rel='noopener noreferrer'
                         className='transition hover:text-stone-900'
