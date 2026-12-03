@@ -20,16 +20,23 @@ export function Hero() {
                     </p>
 
                     <h1 className='max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-5xl md:text-6xl'>
-                        Jeg bygger{" "}
-                        <span className='text-primary'>digitale</span> løsninger
-                        som faktisk blir brukt.
+                        {/* Navnet leses av søkemotorer og skjermlesere, men vises ikke (det står allerede over) */}
+                        <span className='sr-only'>Andreas Takvam – </span>
+                        {/* Punktet holdes sammen med ordet foran, så en ny linje aldri starter med «·» */}
+                        IT-drift ·{" "}
+                        <span className='whitespace-nowrap'>
+                            <span className='text-primary'>Digitalisering</span>{" "}
+                            ·
+                        </span>{" "}
+                        Systemutvikling
                     </h1>
 
                     <p className='mt-6 max-w-2xl text-base leading-8 text-stone-600 sm:text-lg'>
-                        Utvikler og teknisk prosjektleder med bakgrunn i både
-                        teknologi, mennesker og leveranser. Jeg trives best når
-                        idéer får form, systemer blir forståelige, og løsninger
-                        går fra skisse til drift.
+                        Jeg jobber med IT-drift, systemadministrasjon og
+                        utvikling av digitale løsninger. Med bakgrunn fra
+                        teknologi, salg, rådgivning og ledelse liker jeg å finne
+                        praktiske løsninger som fungerer for både mennesker og
+                        virksomheter.
                     </p>
 
                     <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
@@ -46,6 +53,15 @@ export function Hero() {
                         >
                             Ta kontakt
                         </Link>
+
+                        <a
+                            href='https://github.com/Andreastak86'
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='inline-flex items-center justify-center rounded-2xl border border-stone-300 bg-white px-6 py-3 text-sm font-medium text-stone-700 transition hover:bg-stone-100'
+                        >
+                            GitHub
+                        </a>
                     </div>
                 </motion.div>
 
@@ -80,7 +96,7 @@ export function Hero() {
                                 Basert i Bergen
                             </p>
                             <p className='mt-1 text-sm leading-6 text-stone-600'>
-                                Utvikler & teknisk prosjektleder
+                                IT-drift og utvikling
                             </p>
                         </motion.div>
 
@@ -90,10 +106,10 @@ export function Hero() {
                             transition={{ duration: 0.2, ease: "easeOut" }}
                         >
                             <p className='text-sm font-medium text-stone-900'>
-                                Arbeidsform
+                                Jobber i dag
                             </p>
                             <p className='mt-1 text-sm leading-6 text-stone-600'>
-                                Fra idé til produksjon
+                                JobLoop og Varegg Arena
                             </p>
                         </motion.div>
                     </div>

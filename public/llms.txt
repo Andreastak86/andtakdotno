@@ -1,0 +1,41 @@
+# Andreas Takvam
+
+> IT-drift · Digitalisering · Systemutvikling. Andreas Takvam jobber med IT-drift, systemadministrasjon, digitalisering og systemutvikling i Bergen. Bakgrunn fra salg, kunderådgivning og ledelse før overgangen til IT.
+
+Nettside: https://andreastak.no
+GitHub: https://github.com/Andreastak86
+LinkedIn: https://www.linkedin.com/in/andreas-takvam-623068a4/
+E-post: andreas.takvam@gmail.com
+
+## Arbeidserfaring
+
+- JobLoop AS / Kodeverket Bergen (2025 – nå): Systemadministrator, faglig veileder og utvikler. Superadministrator i Google Workspace, tilgangsstyring i Google Cloud Platform, drift av servermiljøer hos Hetzner, implementering av Microsoft Bookings, utvikling av digitale kundeløsninger og brukerstøtte.
+- Varegg Arena (2025 – nå, oppdrag gjennom JobLoop): IT-ansvarlig og prosjektleder. Daglig IT-drift, brukerstøtte på Windows og Mac, servere, nettverk, aksesspunkter, digitale informasjonsskjermer og nettsider i Webflow.
+- Weld IT AS (2023 – 2024): Utvikler og teamleder for fem utviklere i India.
+- Kodeverket Bergen (2022 – 2023): Frontend-utvikler og teamleder (Next.js, Tailwind CSS, WordPress).
+- Tidligere: Account Manager i Canon Norge, salgsleder i Elkjøp, assisterende butikksjef i Bunnpris Ågotnes.
+
+## Kompetanse
+
+- AI og språkmodeller: ChatGPT, Claude og Gemini; API-integrasjon mot språkmodeller; maskinlæring i Python med scikit-learn; selvhostet AI med lokale språkmodeller.
+- IT-drift og infrastruktur: Windows, macOS og Linux, brukerstøtte, nettverk og Wi-Fi, serverdrift (VPS, Hetzner), Docker.
+- Systemadministrasjon: Google Workspace, brukere, grupper og tilganger, onboarding. Active Directory og PowerShell gjennom egne øvingsmiljøer.
+- Sky: Google Cloud Platform. Forbereder seg til Microsoft Azure Fundamentals (AZ-900) – ikke fullført.
+- Systemutvikling: Next.js, React, TypeScript, JavaScript, Python, FastAPI, C#, REST API.
+- Digitalisering: Microsoft Bookings, Microsoft 365, automatisering, brukeropplæring, Webflow, Sanity, WordPress.
+
+## Utvalgte prosjekter
+
+- Varegg Arena – IT-drift og nettsider for idrettsarena (kundeprosjekt).
+- Bookingløsning med Microsoft Bookings – implementering, automatisering og opplæring (kundeprosjekt).
+- Fiske-AI – maskinlæringsmodell (Random Forest, scikit-learn) servert via FastAPI i Docker (eget prosjekt).
+- AndyShell – terminal for Windows i Electron som samler PowerShell, CMD, Git Bash og WSL (eget prosjekt).
+- Kontaktskjema med Resend – API-integrasjon med Next.js Server Actions (eget prosjekt).
+- Odysseus – oppsett av selvhostet AI-arbeidsflate med lokale språkmodeller (åpen kildekode, satt opp av Andreas).
+- Windows Server og Active Directory – personlig øvingsmiljø, ikke profesjonell driftserfaring.
+
+## Utdanning
+
+- Bachelor i markedsføring og salgsledelse, Handelshøyskolen BI Bergen (2005 – 2008).
+- Frontend-utvikling, JobLoop / Kodehode (2022).
+- LED+ lederutviklingskurs, Human AS (2023 – 2024).
