@@ -14,36 +14,34 @@ const workSans = Work_Sans({
     subsets: ["latin"],
 });
 
+const siteTitle = "Andreas Takvam | IT-drift, digitalisering og systemutvikling";
+const siteDescription =
+    "Andreas Takvam – IT-drift, systemadministrasjon, digitalisering og systemutvikling i Bergen. Se arbeidserfaring, kompetanse og praktiske teknologiprosjekter.";
+
 export const metadata: Metadata = {
     metadataBase: new URL("https://andreastak.no"),
     title: {
-        default: "Andreas Takvam | Utvikler i Bergen",
+        default: siteTitle,
         template: "%s | Andreas Takvam",
     },
     icons: {
         apple: "/apple-touch-icon.png",
     },
-    description:
-        "Portfolioen til Andreas Takvam – utvikler med erfaring fra utvikling, prosjektarbeid og digitale løsninger. Jeg bygger robuste, forståelige og nyttige løsninger med fokus på teknologi, struktur og mennesker.",
+    description: siteDescription,
     keywords: [
         "Andreas Takvam",
-        "utvikler Bergen",
-        "frontend utvikler",
-        "software engineer",
-        "webutvikler",
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "FastAPI",
-        "Supabase",
-        "portfolio utvikler",
+        "IT-drift",
+        "systemadministrasjon",
+        "digitalisering",
+        "systemutvikling",
+        "AI",
+        "Bergen",
     ],
     manifest: "/manifest.json",
-    authors: [{ name: "Andreas Takvam" }],
+    authors: [{ name: "Andreas Takvam", url: "https://andreastak.no" }],
     creator: "Andreas Takvam",
     publisher: "Andreas Takvam",
-    applicationName: "Andreas Takvam Portfolio",
+    applicationName: "Andreas Takvam",
     category: "technology",
     robots: {
         index: true,
@@ -57,28 +55,28 @@ export const metadata: Metadata = {
         },
     },
     openGraph: {
-        type: "website",
+        type: "profile",
         locale: "nb_NO",
         url: "https://andreastak.no",
         siteName: "Andreas Takvam",
-        title: "Andreas Takvam | Utvikler i Bergen",
-        description:
-            "Andreas Takvam er utvikler i Bergen med erfaring fra utvikling, prosjektarbeid og digitale løsninger. Portfolio med prosjekter, kompetanse og fokus på robuste og forståelige løsninger.",
+        title: siteTitle,
+        description: siteDescription,
+        firstName: "Andreas",
+        lastName: "Takvam",
         images: [
             {
-                url: "/og-image.png",
+                url: "/og-image.png?v=2",
                 width: 1200,
                 height: 630,
-                alt: "Portfolioen til Andreas Takvam",
+                alt: "Andreas Takvam – IT-drift, digitalisering og systemutvikling",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Andreas Takvam | Utvikler i Bergen",
-        description:
-            "Portfolioen til Andreas Takvam – utvikler med erfaring fra utvikling, prosjektarbeid og digitale løsninger.",
-        images: ["/og-image.png"],
+        title: siteTitle,
+        description: siteDescription,
+        images: ["/og-image.png?v=2"],
     },
     alternates: {
         canonical: "https://andreastak.no",
@@ -91,9 +89,9 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang='no'>
+        <html lang='nb' className={`${workSans.variable} ${manrope.variable}`}>
             <body
-                className={`${workSans.variable} ${manrope.variable} min-h-screen bg-stone-50 text-stone-900`}
+                className='min-h-screen bg-stone-50 text-stone-900'
             >
                 <div className='flex min-h-screen flex-col'>
                     <main className='flex-1'>{children}</main>

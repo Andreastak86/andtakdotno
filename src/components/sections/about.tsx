@@ -9,34 +9,49 @@ export function About() {
                         </p>
 
                         <h2 className='mt-3 max-w-xl text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl'>
-                            Teknologi,{" "}
-                            <span className='text-primary'>mennesker</span> og
-                            løsninger som fungerer i virkeligheten.
+                            Fra salg og ledelse til{" "}
+                            <span className='whitespace-nowrap text-primary'>IT-drift</span> og
+                            utvikling.
                         </h2>
                     </div>
 
                     <div className='space-y-5 text-base leading-8 text-stone-700 sm:text-lg'>
                         <p>
-                            Jeg trives best i skjæringspunktet mellom utvikling,
-                            struktur og menneskelige behov. For meg handler godt
-                            digitalt arbeid ikke bare om teknologi, men om å
-                            forstå hva som faktisk skal løses — og bygge noe som
-                            er tydelig, robust og nyttig over tid.
+                            Jeg jobber med IT-drift, systemadministrasjon,
+                            digitalisering og systemutvikling i Bergen.
                         </p>
 
                         <p>
-                            Gjennom de siste årene har jeg jobbet både som
-                            utvikler, prosjektleder og mentor. Det har gitt meg
-                            en arbeidsform der jeg er komfortabel med ansvar,
-                            tett samarbeid og leveranser som går fra idé til
-                            produksjon.
+                            Gjennom JobLoop og Varegg Arena har jeg en variert
+                            arbeidshverdag med blant annet brukeradministrasjon,
+                            tilgangsstyring, nettverk, serverdrift, brukerstøtte
+                            og utvikling av digitale løsninger.
                         </p>
 
                         <p>
-                            Jeg liker å gjøre komplekse ting litt enklere —
-                            enten det handler om kode, innhold, infrastruktur
-                            eller kommunikasjon mellom folk. Kanskje er det
-                            nettopp der jeg føler meg mest hjemme.
+                            Før jeg begynte å jobbe med IT, jobbet jeg i mange år
+                            med salg, kunderådgivning og ledelse. Det er erfaring
+                            jeg har stor nytte av i jobben jeg gjør i dag.
+                        </p>
+
+                        <p>
+                            Teknologi er både jobb og hobby for meg. På fritiden
+                            går det gjerne i programmering, servermiljøer,
+                            skyteknologi, AI og små og store prosjekter. Jeg liker å
+                            prøve ut nye ting, forstå hvordan de fungerer og
+                            finne ut hva jeg kan bruke dem til.
+                        </p>
+
+                        <p>
+                            AI har jeg brukt i flere år, med ChatGPT, Claude og
+                            Gemini. Jeg har også trent egne
+                            maskinlæringsmodeller i Python med scikit-learn, og
+                            satt opp språkmodeller som kjører lokalt.
+                        </p>
+
+                        <p>
+                            Det er nettopp det jeg liker med IT-faget – man blir
+                            aldri ferdig utlært.
                         </p>
                     </div>
                 </div>
