@@ -1,39 +1,77 @@
 @import "tailwindcss";
 
+/*
+ * Fargene er hentet fra Bergen: papir, fjord, salvie og en varm signalfarge.
+ * Navnene background/surface/border/text/muted/primary/accent brukes også av adminpanelet.
+ */
 @theme {
-    --color-background: #f7f6f2;
-    --color-surface: #fffdf9;
-    --color-border: #e7e1d8;
-    --color-text: #24303a;
-    --color-muted: #66707a;
+    --color-paper: #f3f0e8;
+    --color-surface: #fbfaf6;
+    --color-line: #dbd5c7;
+    --color-ink: #152321;
+    --color-ink-soft: #4e5c59;
 
-    --color-primary: #3f6f73;
-    --color-primary-soft: #e6f0f1;
+    --color-fjord: #0e3b39;
+    --color-fjord-deep: #0a2c2a;
+    --color-fjord-light: #1d5c58;
+    --color-sage: #dce6de;
+    --color-mist: #a9bfba;
 
-    --color-accent: #c08457;
-    --color-accent-soft: #f5ebe4;
+    /* Signalfarge: lys variant til store flater/mørk bakgrunn, mørk variant til tekst på papir */
+    --color-signal: #e07a3f;
+    --color-signal-ink: #a9501d;
+    --color-signal-soft: #f6e3d5;
 
-    --font-sans: var(--font-work-sans);
-    --font-heading: var(--font-manrope);
+    /* Navn som også brukes av adminpanelet */
+    --color-background: var(--color-paper);
+    --color-border: var(--color-line);
+    --color-text: var(--color-ink);
+    --color-muted: var(--color-ink-soft);
+    --color-primary: var(--color-fjord-light);
+    --color-primary-soft: var(--color-sage);
+    --color-accent: var(--color-signal-ink);
+    --color-accent-soft: var(--color-signal-soft);
+
+    --font-sans: var(--font-plex-sans);
+    --font-heading: var(--font-fraunces);
+    --font-mono: var(--font-plex-mono);
 }
 
 :root {
-    --font-weight-heading: 600;
+    --font-weight-heading: 500;
 }
 
-html {
-    font-family: var(--font-sans);
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        scroll-behavior: smooth;
+        /* Plass til den faste toppmenyen når man hopper til en seksjon */
+        scroll-padding-top: 5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    body {
+        background-color: var(--color-background);
+        color: var(--color-text);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-heading);
+        font-weight: var(--font-weight-heading);
+        font-optical-sizing: auto;
+        letter-spacing: -0.01em;
+    }
 }
 
-body {
-    background-color: var(--color-background);
-    color: var(--color-text);
-}
-
-h1,
-h2,
-h3,
-h4 {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
+::selection {
+    background-color: var(--color-signal);
+    color: var(--color-fjord-deep);
 }

@@ -28,6 +28,7 @@ E-post: andreas.takvam@gmail.com
 
 - Varegg Arena – IT-drift og nettsider for idrettsarena (kundeprosjekt).
 - Bookingløsning med Microsoft Bookings – implementering, automatisering og opplæring (kundeprosjekt).
+- HOTDOG (hundegenser.no) – nettside i Astro for en strikkebok om hundegensere, laget for søsteren min (kundeprosjekt).
 - Fiske-AI – maskinlæringsmodell (Random Forest, scikit-learn) servert via FastAPI i Docker (eget prosjekt).
 - AndyShell – terminal for Windows i Electron som samler PowerShell, CMD, Git Bash og WSL (eget prosjekt).
 - Kontaktskjema med Resend – API-integrasjon med Next.js Server Actions (eget prosjekt).

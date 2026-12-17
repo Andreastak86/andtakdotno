@@ -34,7 +34,7 @@ export function BackToTop() {
                     exit={{ opacity: 0, y: 16 }}
                     whileHover={{ y: -3 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className='fixed bottom-6 right-6 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-primary text-white shadow-lg transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:bottom-8 sm:right-8'
+                    className='fixed bottom-6 right-6 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-signal text-fjord-deep shadow-lg shadow-fjord-deep/20 transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:bottom-8 sm:right-8'
                 >
                     <FaArrowUp size={18} aria-hidden='true' />
                 </motion.button>

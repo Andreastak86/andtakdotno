@@ -7,7 +7,10 @@ import { SubmitButton } from "@/components/portfolio/submit-button";
 const initialState: ContactState = { status: "idle", message: "" };
 
 const inputClass =
-    "w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-stone-900 outline-none transition focus:border-stone-500";
+    "w-full rounded-xl border border-line bg-paper px-4 py-3 text-ink outline-none transition focus:border-fjord-light focus:ring-2 focus:ring-fjord-light/20";
+
+const labelClass =
+    "mb-2 block font-mono text-xs uppercase tracking-[0.15em] text-ink-soft";
 
 export function ContactForm() {
     const [state, formAction] = useActionState(sendContactEmail, initialState);
@@ -33,7 +36,7 @@ export function ContactForm() {
             <div>
                 <label
                     htmlFor='name'
-                    className='mb-2 block text-sm font-medium text-stone-700'
+                    className={labelClass}
                 >
                     Navn
                 </label>
@@ -53,7 +56,7 @@ export function ContactForm() {
             <div>
                 <label
                     htmlFor='email'
-                    className='mb-2 block text-sm font-medium text-stone-700'
+                    className={labelClass}
                 >
                     E-post
                 </label>
@@ -72,7 +75,7 @@ export function ContactForm() {
             <div>
                 <label
                     htmlFor='message'
-                    className='mb-2 block text-sm font-medium text-stone-700'
+                    className={labelClass}
                 >
                     Melding
                 </label>
@@ -96,8 +99,8 @@ export function ContactForm() {
                     <p
                         className={
                             state.status === "success"
-                                ? "rounded-2xl border border-primary/20 bg-primary-soft px-4 py-3 text-sm font-medium text-primary"
-                                : "rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+                                ? "rounded-xl border border-fjord-light/30 bg-sage px-4 py-3 text-sm font-medium text-fjord"
+                                : "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
                         }
                     >
                         {state.message}

@@ -6,6 +6,7 @@ import { Skills } from "@/components/sections/skills";
 import { Contact } from "@/components/sections/contact";
 import { IdentitySection } from "@/components/sections/identity-section";
 import { BackToTop } from "@/components/layout/back-to-top";
+import { Navbar } from "@/components/layout/navbar";
 
 // Strukturerte data (schema.org) som forteller søkemotorer og AI-tjenester
 // at dette er en profilside, og hvem den handler om.
@@ -69,6 +70,7 @@ export default function HomePage() {
                     ),
                 }}
             />
+            <Navbar />
             <Hero />
             <About />
             <ProjectGrid />

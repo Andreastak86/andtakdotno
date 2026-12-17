@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Manrope, Work_Sans } from "next/font/google";
+import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/layout/footer";
 
-const manrope = Manrope({
-    variable: "--font-manrope",
+// Overskrifter: varm serif med karakter
+const fraunces = Fraunces({
+    variable: "--font-fraunces",
+    subsets: ["latin"],
+    axes: ["opsz", "SOFT"],
+});
+
+// Brødtekst: klar og nøktern
+const plexSans = IBM_Plex_Sans({
+    variable: "--font-plex-sans",
     subsets: ["latin"],
 });
 
-const workSans = Work_Sans({
-    variable: "--font-work-sans",
+// Små tekniske detaljer: seksjonsnumre, årstall, teknologier
+const plexMono = IBM_Plex_Mono({
+    variable: "--font-plex-mono",
     subsets: ["latin"],
+    weight: ["400", "500"],
 });
 
 const siteTitle = "Andreas Takvam | IT-drift, digitalisering og systemutvikling";
@@ -89,9 +99,9 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang='nb' className={`${workSans.variable} ${manrope.variable}`}>
+        <html lang='nb' className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}>
             <body
-                className='min-h-screen bg-stone-50 text-stone-900'
+                className='min-h-screen bg-paper text-ink antialiased'
             >
                 <div className='flex min-h-screen flex-col'>
                     <main className='flex-1'>{children}</main>

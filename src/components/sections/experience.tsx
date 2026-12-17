@@ -1,149 +1,142 @@
-"use client";
-
-import { motion, type Variants } from "framer-motion";
 import { earlierJobs, education, jobs } from "@/lib/data/experience";
+import { SectionHeading } from "@/components/layout/section-heading";
 
-// Samme inn-animasjon som kompetanseseksjonen.
-const containerVariants = {
-    hidden: {},
-    show: {
-        transition: {
-            staggerChildren: 0.08,
-        },
-    },
-};
-
-const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    show: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.45,
-            ease: "easeOut",
-        },
-    },
-};
-
-const cardClass =
-    "rounded-3xl border border-white bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md";
+// Antall oppgaver som vises før "Vis alle"
+const VISIBLE_TASKS = 3;
 
 export function Experience() {
     return (
-        <section id='erfaring' className='bg-primary-soft'>
-            <div className='mx-auto max-w-6xl px-6 py-16 sm:px-8 md:py-20 lg:px-10'>
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                >
-                    <p className='text-sm font-medium uppercase tracking-[0.2em] text-primary'>
-                        Erfaring
-                    </p>
+        <section
+            id='erfaring'
+            aria-labelledby='erfaring-tittel'
+            className='bg-paper'
+        >
+            <div className='mx-auto max-w-6xl px-6 py-24 sm:px-8 md:py-32 lg:px-10'>
+                <SectionHeading
+                    index='03'
+                    label='Erfaring'
+                    id='erfaring-tittel'
+                    title={
+                        <>
+                            Hvor jeg har <em className='text-fjord-light'>jobbet</em>.
+                        </>
+                    }
+                />
 
-                    <h2 className='mt-3 max-w-xl text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl'>
-                        Hvor jeg har{" "}
-                        <span className='text-primary'>jobbet</span>.
-                    </h2>
-                </motion.div>
+                <ol className='mt-14 border-t border-line'>
+                    {jobs.map((job) => {
+                        const first = job.tasks.slice(0, VISIBLE_TASKS);
+                        const rest = job.tasks.slice(VISIBLE_TASKS);
 
-                <motion.div
-                    className='mt-10 grid gap-5 md:grid-cols-2'
-                    variants={containerVariants}
-                    initial='hidden'
-                    whileInView='show'
-                    viewport={{ once: true, amount: 0.1 }}
-                >
-                    {jobs.map((job) => (
-                        <motion.article
-                            key={`${job.company}-${job.role}`}
-                            variants={itemVariants}
-                            whileHover={{ y: -4 }}
-                            transition={{ duration: 0.2, ease: "easeOut" }}
-                            className={cardClass}
-                        >
-                            <div className='flex flex-wrap items-center gap-2'>
-                                <span className='rounded-full bg-primary-soft px-3 py-1 text-xs font-medium text-primary'>
-                                    {job.period}
-                                </span>
-                                {job.note && (
-                                    <span className='text-xs text-stone-500'>
-                                        {job.note}
-                                    </span>
-                                )}
-                            </div>
+                        return (
+                            <li
+                                key={`${job.company}-${job.role}`}
+                                className='grid gap-4 border-b border-line py-10 md:grid-cols-[13rem_1fr] md:gap-10'
+                            >
+                                <div className='font-mono text-xs uppercase tracking-[0.15em]'>
+                                    <p className='text-signal-ink'>{job.period}</p>
+                                    {job.note && (
+                                        <p className='mt-2 normal-case tracking-normal text-ink-soft'>
+                                            {job.note}
+                                        </p>
+                                    )}
+                                </div>
 
-                            <h3 className='mt-3 text-lg font-semibold text-stone-900'>
-                                {job.company}
-                            </h3>
-                            <p className='text-sm font-medium text-stone-500'>
-                                {job.role}
-                            </p>
+                                <div>
+                                    <h3 className='text-2xl leading-tight text-ink sm:text-3xl'>
+                                        {job.company}
+                                    </h3>
+                                    <p className='mt-1 text-ink-soft'>{job.role}</p>
 
-                            <ul className='mt-4 list-disc space-y-1 pl-5 text-sm leading-6 text-stone-700'>
-                                {job.tasks.map((task) => (
-                                    <li key={task}>{task}</li>
-                                ))}
-                            </ul>
-                        </motion.article>
-                    ))}
+                                    <ul className='mt-5 space-y-2 leading-7 text-ink'>
+                                        {first.map((task) => (
+                                            <li key={task} className='flex gap-3'>
+                                                <span
+                                                    aria-hidden='true'
+                                                    className='mt-3 h-px w-3 shrink-0 bg-signal'
+                                                />
+                                                {task}
+                                            </li>
+                                        ))}
+                                    </ul>
 
-                    <motion.article
-                        variants={itemVariants}
-                        whileHover={{ y: -4 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className={cardClass}
-                    >
-                        <h3 className='text-lg font-semibold text-stone-900'>
-                            Utdanning og kurs
-                        </h3>
+                                    {rest.length > 0 && (
+                                        <details className='group mt-2'>
+                                            <summary className='cursor-pointer list-none py-2 font-mono text-xs uppercase tracking-[0.15em] text-fjord-light hover:text-ink [&::-webkit-details-marker]:hidden'>
+                                                <span className='group-open:hidden'>
+                                                    + Vis alle oppgaver ({job.tasks.length})
+                                                </span>
+                                                <span className='hidden group-open:inline'>
+                                                    − Vis færre
+                                                </span>
+                                            </summary>
+                                            <ul className='space-y-2 leading-7 text-ink'>
+                                                {rest.map((task) => (
+                                                    <li key={task} className='flex gap-3'>
+                                                        <span
+                                                            aria-hidden='true'
+                                                            className='mt-3 h-px w-3 shrink-0 bg-signal'
+                                                        />
+                                                        {task}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </details>
+                                    )}
+                                </div>
+                            </li>
+                        );
+                    })}
+                </ol>
 
-                        <ul className='mt-4 space-y-3'>
+                <div className='mt-16 grid gap-6 md:grid-cols-2'>
+                    <div className='rounded-2xl border border-line bg-surface p-7'>
+                        <h3 className='text-2xl text-ink'>Utdanning og kurs</h3>
+                        <ul className='mt-6 space-y-5'>
                             {education.map((item) => (
                                 <li key={item.title}>
-                                    <p className='text-sm font-medium text-stone-900'>
+                                    <p className='font-medium text-ink'>
                                         {item.title}
                                     </p>
-                                    <p className='text-sm text-stone-600'>
-                                        {item.place} · {item.period}
-                                        {item.status && (
-                                            <span className='ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent'>
-                                                {item.status}
-                                            </span>
-                                        )}
+                                    <p className='mt-1 text-sm text-ink-soft'>
+                                        {item.place}
+                                        <span className='font-mono'> · {item.period}</span>
                                     </p>
+                                    {item.status && (
+                                        <p className='mt-2 inline-block rounded-full bg-signal-soft px-3 py-1 font-mono text-xs text-signal-ink'>
+                                            {item.status}
+                                        </p>
+                                    )}
                                 </li>
                             ))}
                         </ul>
-                    </motion.article>
+                    </div>
 
-                    <motion.article
-                        variants={itemVariants}
-                        whileHover={{ y: -4 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className={cardClass}
-                    >
-                        <h3 className='text-lg font-semibold text-stone-900'>
+                    <div className='rounded-2xl border border-line bg-surface p-7'>
+                        <h3 className='text-2xl text-ink'>
                             Tidligere arbeidserfaring
                         </h3>
-                        <p className='mt-1 text-sm leading-6 text-stone-600'>
+                        <p className='mt-2 text-ink-soft'>
                             Før IT jobbet jeg med salg, kunderådgivning og
                             ledelse.
                         </p>
-
-                        <ul className='mt-4 space-y-2 text-sm text-stone-700'>
+                        <ul className='mt-6 divide-y divide-line'>
                             {earlierJobs.map((job) => (
-                                <li key={job.company}>
-                                    <span className='font-medium text-stone-900'>
+                                <li
+                                    key={job.company}
+                                    className='flex flex-wrap justify-between gap-x-4 py-3'
+                                >
+                                    <span className='font-medium text-ink'>
                                         {job.role}
-                                    </span>{" "}
-                                    – {job.company}
+                                    </span>
+                                    <span className='text-ink-soft'>
+                                        {job.company}
+                                    </span>
                                 </li>
                             ))}
                         </ul>
-                    </motion.article>
-                </motion.div>
+                    </div>
+                </div>
             </div>
         </section>
     );

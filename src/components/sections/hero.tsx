@@ -1,119 +1,136 @@
 "use client";
+
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
+
+const disciplines = ["IT-drift", "Digitalisering", "Systemutvikling"];
+
+const facts = [
+    { label: "Nå", value: "Systemadministrator i JobLoop" },
+    { label: "Oppdrag", value: "IT-ansvarlig for Varegg Arena" },
+    { label: "Lærer", value: "Microsoft Azure (AZ-900)" },
+    { label: "Base", value: "Bergen" },
+];
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
     return (
-        <section className='border-b border-stone-200 bg-stone-50'>
-            <div className='mx-auto grid min-h-[80vh] max-w-6xl items-center gap-12 px-6 py-16 sm:px-8 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:px-10'>
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                        duration: 0.6,
-                        ease: [0.22, 1, 0.36, 1],
-                    }}
-                >
-                    <p className='mb-4 text-sm font-medium uppercase tracking-[0.2em] text-stone-500'>
-                        Andreas Takvam
-                    </p>
+        <section id='top' className='relative overflow-hidden bg-paper'>
+            <div className='mx-auto max-w-6xl px-6 pb-16 pt-32 sm:px-8 md:pt-40 lg:px-10'>
+                <div className='grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20'>
+                    <motion.div
+                        initial={{ opacity: 0, y: 24 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7, ease }}
+                    >
+                        <h1 className='text-6xl leading-[0.95] text-ink sm:text-7xl lg:text-8xl'>
+                            Andreas
+                            <br />
+                            <span className='text-fjord-light'>Takvam</span>
+                        </h1>
 
-                    <h1 className='max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-5xl md:text-6xl'>
-                        {/* Navnet leses av søkemotorer og skjermlesere, men vises ikke (det står allerede over) */}
-                        <span className='sr-only'>Andreas Takvam – </span>
-                        {/* Punktet holdes sammen med ordet foran, så en ny linje aldri starter med «·» */}
-                        IT-drift ·{" "}
-                        <span className='whitespace-nowrap'>
-                            <span className='text-primary'>Digitalisering</span>{" "}
-                            ·
-                        </span>{" "}
-                        Systemutvikling
-                    </h1>
+                        <ul className='mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm uppercase tracking-[0.15em] text-ink'>
+                            {disciplines.map((item, index) => (
+                                <li key={item} className='flex items-center gap-6'>
+                                    {index > 0 && (
+                                        <span
+                                            aria-hidden='true'
+                                            className='h-1.5 w-1.5 rounded-full bg-signal'
+                                        />
+                                    )}
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
 
-                    <p className='mt-6 max-w-2xl text-base leading-8 text-stone-600 sm:text-lg'>
-                        Jeg jobber med IT-drift, systemadministrasjon og
-                        utvikling av digitale løsninger. Med bakgrunn fra
-                        teknologi, salg, rådgivning og ledelse liker jeg å finne
-                        praktiske løsninger som fungerer for både mennesker og
-                        virksomheter.
-                    </p>
+                        <p className='mt-8 max-w-xl text-lg leading-8 text-ink-soft'>
+                            Jeg jobber med IT-drift, systemadministrasjon og
+                            utvikling av digitale løsninger. Med bakgrunn fra
+                            teknologi, salg, rådgivning og ledelse liker jeg å
+                            finne praktiske løsninger som fungerer for både
+                            mennesker og virksomheter.
+                        </p>
 
-                    <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
-                        <Link
-                            href='#prosjekter'
-                            className='inline-flex items-center justify-center rounded-2xl bg-primary px-6 py-3 text-sm font-medium text-white transition hover:opacity-90'
-                        >
-                            Se prosjekter
-                        </Link>
+                        <div className='mt-10 flex flex-col gap-3 sm:flex-row sm:items-center'>
+                            <a
+                                href='#prosjekter'
+                                className='inline-flex items-center justify-center gap-2 rounded-full bg-fjord px-7 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-fjord-light'
+                            >
+                                Se prosjektene
+                                <span aria-hidden='true'>↓</span>
+                            </a>
+                            <a
+                                href='#kontakt'
+                                className='inline-flex items-center justify-center rounded-full border border-ink/20 px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:border-ink'
+                            >
+                                Ta kontakt
+                            </a>
 
-                        <Link
-                            href='#kontakt'
-                            className='inline-flex items-center justify-center rounded-2xl border border-stone-300 bg-white px-6 py-3 text-sm font-medium text-stone-700 transition hover:bg-stone-100'
-                        >
-                            Ta kontakt
-                        </Link>
+                            <div className='flex gap-6 pt-3 text-sm sm:ml-4 sm:pt-0'>
+                                <a
+                                    href='https://github.com/Andreastak86'
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                    className='text-ink-soft underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-signal'
+                                >
+                                    GitHub ↗
+                                </a>
+                                <a
+                                    href='https://www.linkedin.com/in/andreas-takvam-623068a4/'
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                    className='text-ink-soft underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-signal'
+                                >
+                                    LinkedIn ↗
+                                </a>
+                            </div>
+                        </div>
+                    </motion.div>
 
-                        <a
-                            href='https://github.com/Andreastak86'
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            className='inline-flex items-center justify-center rounded-2xl border border-stone-300 bg-white px-6 py-3 text-sm font-medium text-stone-700 transition hover:bg-stone-100'
-                        >
-                            GitHub
-                        </a>
-                    </div>
-                </motion.div>
-
-                <motion.div
-                    className='mx-auto w-full max-w-xs sm:max-w-sm md:max-w-sm lg:max-w-md'
-                    initial={{ opacity: 0, y: 32 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                        duration: 0.7,
-                        delay: 0.1,
-                        ease: [0.22, 1, 0.36, 1],
-                    }}
-                >
-                    <div className='overflow-hidden rounded-4xl border border-stone-200 bg-white shadow-sm'>
-                        <Image
-                            src='/funny-profile.webp'
-                            alt='Portrett av Andreas Takvam'
-                            width={800}
-                            height={1000}
-                            priority
-                            className='h-auto w-full object-cover object-top'
+                    <motion.figure
+                        className='relative mx-auto w-full max-w-xs sm:max-w-sm'
+                        initial={{ opacity: 0, y: 32 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.15, ease }}
+                    >
+                        <div
+                            aria-hidden='true'
+                            className='absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-sage'
                         />
-                    </div>
+                        <div className='relative overflow-hidden rounded-[2rem] border border-line bg-surface'>
+                            <Image
+                                src='/funny-profile.webp'
+                                alt='Portrett av Andreas Takvam'
+                                width={800}
+                                height={1000}
+                                priority
+                                className='aspect-4/5 h-auto w-full object-cover object-top'
+                            />
+                        </div>
+                    </motion.figure>
+                </div>
 
-                    <div className='mt-4 grid grid-cols-2 gap-3'>
-                        <motion.div
-                            className='rounded-2xl border border-stone-200 bg-white p-4 shadow-sm'
-                            whileHover={{ y: -3 }}
-                            transition={{ duration: 0.2, ease: "easeOut" }}
+                <motion.dl
+                    className='mt-20 grid grid-cols-2 border-t border-line lg:grid-cols-4'
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.35 }}
+                >
+                    {facts.map((fact) => (
+                        <div
+                            key={fact.label}
+                            className='border-b border-line py-5 pr-4 lg:border-b-0'
                         >
-                            <p className='text-sm font-medium text-stone-900'>
-                                Basert i Bergen
-                            </p>
-                            <p className='mt-1 text-sm leading-6 text-stone-600'>
-                                IT-drift og utvikling
-                            </p>
-                        </motion.div>
-
-                        <motion.div
-                            className='rounded-2xl border border-stone-200 bg-white p-4 shadow-sm'
-                            whileHover={{ y: -3 }}
-                            transition={{ duration: 0.2, ease: "easeOut" }}
-                        >
-                            <p className='text-sm font-medium text-stone-900'>
-                                Jobber i dag
-                            </p>
-                            <p className='mt-1 text-sm leading-6 text-stone-600'>
-                                JobLoop og Varegg Arena
-                            </p>
-                        </motion.div>
-                    </div>
-                </motion.div>
+                            <dt className='font-mono text-xs uppercase tracking-[0.15em] text-signal-ink'>
+                                {fact.label}
+                            </dt>
+                            <dd className='mt-2 text-sm leading-6 text-ink'>
+                                {fact.value}
+                            </dd>
+                        </div>
+                    ))}
+                </motion.dl>
             </div>
         </section>
     );

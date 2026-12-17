@@ -1,46 +1,47 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
+import { motion } from "framer-motion";
 
 export function IdentitySection() {
     return (
-        <section className='bg-accent-soft'>
-            <div className='mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:px-8 md:py-24 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-16 lg:px-10'>
-                <motion.div
+        <section className='border-t border-line bg-surface'>
+            <div className='mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 sm:px-8 md:py-32 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-10'>
+                <motion.figure
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                    className='relative overflow-hidden rounded-3xl border border-border bg-surface shadow-sm'
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                    className='relative mx-auto w-full max-w-md'
                 >
+                    <div
+                        aria-hidden='true'
+                        className='absolute inset-0 -translate-x-4 translate-y-4 rounded-[2rem] bg-signal-soft'
+                    />
                     <Image
                         src='/andreas-nature.webp'
-                        alt='Andreas i naturen'
-                        width={900}
-                        height={1200}
-                        className='h-full w-full object-cover grayscale contrast-105'
+                        alt='Andreas står på et svaberg og ser utover havet'
+                        width={683}
+                        height={683}
+                        className='relative aspect-square w-full rounded-[2rem] object-cover grayscale'
                     />
-                </motion.div>
+                </motion.figure>
 
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 }}
-                    className='max-w-xl'
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                 >
-                    <p className='text-sm font-medium uppercase tracking-[0.2em] text-accent'>
+                    <p className='font-mono text-xs uppercase tracking-[0.2em] text-signal-ink'>
                         Perspektiv
                     </p>
-
-                    <h2 className='mt-3 text-3xl font-semibold tracking-tight text-text sm:text-4xl'>
+                    <p className='mt-6 font-heading text-4xl leading-[1.15] text-ink sm:text-5xl'>
                         Jeg liker å løfte{" "}
-                        <span className='text-primary'>blikket</span> litt.
-                    </h2>
-
-                    <p className='mt-6 text-base leading-8 text-muted sm:text-lg'>
-                        Da blir det lettere å se sammenhengen - og gjøre ting
+                        <em className='text-fjord-light'>blikket</em> litt.
+                    </p>
+                    <p className='mt-6 max-w-md text-lg leading-8 text-ink-soft'>
+                        Da blir det lettere å se sammenhengen – og gjøre ting
                         litt enklere.
                     </p>
                 </motion.div>

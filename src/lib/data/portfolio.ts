@@ -42,6 +42,17 @@ export const projects: Project[] = [
         link: "https://www.jobloop.no/gjensidige",
     },
     {
+        title: "HOTDOG – hundegenser.no",
+        category: "Kundeprosjekt",
+        role: "Nettside laget for søsteren min",
+        description:
+            "Nettside for HOTDOG, strikkeboka hennes med oppskrifter på hundegensere, utgitt på Bonnier. Én side med bokpresentasjon, bildegallerier og lenker videre til forhandlere, strikkere og fotograf.",
+        outcome:
+            "Live på hundegenser.no – boka, kjøpslenkene og miljøet rundt samlet på ett sted.",
+        stack: ["Astro", "Vercel"],
+        link: "https://www.hundegenser.no",
+    },
+    {
         title: "AndyShell",
         category: "Eget prosjekt",
         role: "Terminal for Windows",

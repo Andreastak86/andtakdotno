@@ -1,93 +1,75 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { skillGroups } from "@/lib/data/skills";
-import { Variants } from "framer-motion";
-
-const containerVariants = {
-    hidden: {},
-    show: {
-        transition: {
-            staggerChildren: 0.08,
-        },
-    },
-};
-
-const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    show: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.45,
-            ease: "easeOut",
-        },
-    },
-};
+import { SectionHeading } from "@/components/layout/section-heading";
 
 export function Skills() {
+    const featured = skillGroups.filter((group) => group.highlight);
+    const rest = skillGroups.filter((group) => !group.highlight);
+
     return (
-        <section className='bg-white'>
-            <div className='mx-auto max-w-6xl px-6 py-16 sm:px-8 md:py-20 lg:px-10'>
-                <div className='grid gap-10'>
-                    <motion.div
-                        initial={{ opacity: 0, y: 24 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        transition={{ duration: 0.5, ease: "easeOut" }}
+        <section
+            id='kompetanse'
+            aria-labelledby='kompetanse-tittel'
+            className='bg-sage'
+        >
+            <div className='mx-auto max-w-6xl px-6 py-24 sm:px-8 md:py-32 lg:px-10'>
+                <SectionHeading
+                    index='04'
+                    label='Kompetanse'
+                    id='kompetanse-tittel'
+                    title={
+                        <>
+                            Det jeg kan, sortert etter{" "}
+                            <em className='text-fjord-light'>fagområde</em>.
+                        </>
+                    }
+                    intro='Der noe er lært gjennom egne prosjekter eller øvingsmiljøer, og ikke i jobb, står det i parentes.'
+                />
+
+                {featured.map((group) => (
+                    <div
+                        key={group.title}
+                        className='mt-14 grid gap-6 rounded-2xl bg-fjord p-7 text-paper sm:p-9 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12'
                     >
-                        <p className='text-sm font-medium uppercase tracking-[0.2em] text-stone-500'>
-                            Kompetanse
-                        </p>
+                        <div>
+                            <p className='font-mono text-xs uppercase tracking-[0.15em] text-signal'>
+                                I fokus
+                            </p>
+                            <h3 className='mt-3 text-3xl'>{group.title}</h3>
+                        </div>
+                        <ul className='grid gap-x-8 sm:grid-cols-2'>
+                            {group.items.map((item) => (
+                                <li
+                                    key={item}
+                                    className='border-b border-mist/20 py-3 text-paper/90'
+                                >
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
 
-                        <h2 className='mt-3 max-w-xl text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl'>
-                            Teknologi jeg bruker, og områder jeg{" "}
-                            <span className='text-primary'>jobber</span> med.
-                        </h2>
-
-                        <p className='mt-5 max-w-lg text-base leading-8 text-stone-700 sm:text-lg'>
-                            Jeg jobber bredt, men liker best teknologi som gjør
-                            det lettere å bygge stabile, forståelige og nyttige
-                            løsninger over tid.
-                        </p>
-                    </motion.div>
-
-                    <motion.div
-                        className='grid gap-5 sm:grid-cols-2 lg:grid-cols-3'
-                        variants={containerVariants}
-                        initial='hidden'
-                        whileInView='show'
-                        viewport={{ once: true, amount: 0.2 }}
-                    >
-                        {skillGroups.map((group) => (
-                            <motion.div
-                                key={group.title}
-                                variants={itemVariants}
-                                whileHover={{ y: -4 }}
-                                transition={{ duration: 0.2, ease: "easeOut" }}
-                                className={
-                                    group.highlight
-                                        ? "rounded-3xl border border-primary/20 bg-primary-soft p-6 shadow-sm transition-shadow duration-200 hover:shadow-md sm:col-span-2 lg:col-span-3"
-                                        : "rounded-3xl border border-stone-200 bg-stone-50 p-6 shadow-sm transition-shadow duration-200 hover:shadow-md"
-                                }
-                            >
-                                <h3 className='text-lg font-semibold text-stone-900'>
-                                    {group.title}
-                                </h3>
-
-                                <div className='mt-4 flex flex-wrap gap-2'>
-                                    {group.items.map((item) => (
-                                        <span
-                                            key={item}
-                                            className='rounded-full border border-stone-200 bg-white px-3 py-1.5 text-sm text-stone-700'
-                                        >
-                                            {item}
-                                        </span>
-                                    ))}
-                                </div>
-                            </motion.div>
-                        ))}
-                    </motion.div>
+                <div className='mt-14 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3'>
+                    {rest.map((group, index) => (
+                        <div key={group.title}>
+                            <p className='font-mono text-xs text-signal-ink'>
+                                {String(index + 1).padStart(2, "0")}
+                            </p>
+                            <h3 className='mt-2 border-b border-ink/15 pb-4 text-2xl leading-tight text-ink'>
+                                {group.title}
+                            </h3>
+                            <ul className='mt-2'>
+                                {group.items.map((item) => (
+                                    <li
+                                        key={item}
+                                        className='border-b border-ink/10 py-2.5 text-ink'
+                                    >
+                                        {item}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
                 </div>
             </div>
         </section>
